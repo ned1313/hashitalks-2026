@@ -1,3 +1,4 @@
+/*
 ephemeral "vault_kv_secret_v2" "example" {
   name  = var.secret_name
   mount = var.secret_mount_path
@@ -10,3 +11,4 @@ resource "azurerm_key_vault_secret" "example" {
   value_wo_version = 1
   key_vault_id     = azurerm_key_vault.example.id
 }
+*/

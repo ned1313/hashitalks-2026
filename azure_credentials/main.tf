@@ -6,9 +6,9 @@ provider "vault" {
 # Retrieve dynamic Azure credentials from Vault's Azure secrets engine.
 # These credentials are ephemeral and never stored in Terraform state.
 ephemeral "vault_azure_access_credentials" "creds" {
-  backend        = "azure"
-  role           = "contributor"
-  validate_creds = true
+  backend                     = "azure"
+  role                        = "contributor"
+  validate_creds              = true
   max_cred_validation_seconds = 60
 }
 
