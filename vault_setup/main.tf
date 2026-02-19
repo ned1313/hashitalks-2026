@@ -92,7 +92,7 @@ resource "vault_azure_secret_backend" "azure" {
   client_secret_wo         = tolist(azuread_application.vault.password).0.value
   client_secret_wo_version = 1
 
-  depends_on = [docker_container.vault]
+  depends_on = [docker_container.vault, azuread_app_role_assignment.vault_application_readwrite]
 }
 
 # Pre-create an application for Vault dynamic credentials to avoid
@@ -121,4 +121,6 @@ resource "vault_azure_secret_backend_role" "contributor" {
   max_ttl = 600
 
   application_object_id = azuread_application.vault_dynamic.object_id
+
+  depends_on = [azuread_app_role_assignment.vault_application_readwrite]
 }
