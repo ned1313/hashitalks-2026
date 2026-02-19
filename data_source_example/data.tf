@@ -1,3 +1,4 @@
+
 data "vault_kv_secret_v2" "example" {
   name  = var.secret_name
   mount = var.secret_mount_path

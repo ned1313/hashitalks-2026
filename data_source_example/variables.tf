@@ -17,7 +17,5 @@ variable "vault_address" {
 variable "vault_token" {
   description = "Token for authenticating with Vault"
   type        = string
-  default     = "root"
   sensitive   = true
-
 }

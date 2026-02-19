@@ -4,7 +4,11 @@ provider "vault" {
 }
 
 provider "azurerm" {
-  features {}
+  features {
+    key_vault {
+      purge_soft_delete_on_destroy = false
+    }
+  }
 }
 
 resource "random_integer" "example" {
